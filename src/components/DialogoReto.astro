@@ -1,0 +1,70 @@
+---
+/**
+ * El reto, presentado como una viñeta grande dentro de un <dialog> modal
+ * (protege el foco y la capa anti-trampas). Cuatro fases: antesala, en curso,
+ * aviso y éxito. El enunciado de las preguntas solo existe dentro del lienzo.
+ */
+import { avisarRetosAusentes } from './retos-presentes';
+
+avisarRetosAusentes();
+---
+<dialog class="reto" id="reto" data-reto data-fase="antesala" aria-labelledby="reto-titulo">
+  <div class="reto__vineta">
+    <span class="reto__marco" aria-hidden="true"></span>
+
+    <div class="reto__rotulo">
+      <span class="reto__dia" aria-hidden="true" data-reto-dia></span>
+      <h2 class="reto__titulo" id="reto-titulo" data-reto-titulo>Reto del día</h2>
+      <p class="reto__etiqueta" data-reto-etiqueta hidden></p>
+    </div>
+
+    <section class="reto__antesala" data-solo="antesala">
+      <div class="globo">
+        <p class="globo__linea" data-reto-regla hidden></p>
+        <p class="globo__linea" data-reto-tiempo></p>
+        <p class="globo__linea globo__linea--regla">Si sales de esta pantalla, el intento se anula.</p>
+        <svg class="globo__rabillo" viewBox="0 0 40 34" aria-hidden="true" focusable="false">
+          <path d="M3,0L14,32L30,0" />
+        </svg>
+      </div>
+      <div class="reto__acciones">
+        <button type="button" class="boton boton--estallido" data-accion="empezar">
+          <svg class="boton__fondo" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#estallido-boton" /></svg>
+          <span class="boton__texto" data-empezar-texto>¡Empezar!</span>
+        </button>
+        <button type="button" class="boton boton--cartela" data-accion="cerrar">Ahora no</button>
+      </div>
+    </section>
+
+    <section class="reto__juego" data-solo="curso">
+      <div class="reto__protegido" data-contenedor>
+        <div class="crono" role="timer" aria-label="Tiempo restante" data-crono data-urgente="no">
+          <span class="crono__cifra" data-crono-cifra></span>
+          <span class="crono__barra" aria-hidden="true"><span class="crono__tinta" data-crono-tinta></span></span>
+        </div>
+        <div class="reto__marco-lienzo" data-marco-lienzo></div>
+        <p class="reto__instruccion" aria-live="polite" data-instruccion></p>
+      </div>
+      <div class="reto__pie-juego">
+        <button type="button" class="boton boton--cartela boton--chico" data-accion="abandonar">Abandonar</button>
+      </div>
+    </section>
+
+    <section class="reto__aviso" data-solo="aviso" data-aviso role="alert" aria-labelledby="aviso-titulo">
+      <p class="onomatopeya" aria-hidden="true" data-onomatopeya></p>
+      <h3 class="reto__aviso-titulo" id="aviso-titulo" data-aviso-titulo></h3>
+      <p class="reto__aviso-motivo" data-aviso-motivo></p>
+      <div class="reto__acciones">
+        <button type="button" class="boton boton--estallido" data-accion="otro">
+          <svg class="boton__fondo" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#estallido-boton" /></svg>
+          <span class="boton__texto" data-otro-texto>Otro reto</span>
+        </button>
+        <button type="button" class="boton boton--cartela" data-accion="cerrar">Ahora no</button>
+      </div>
+    </section>
+
+    <section class="reto__exito" data-solo="exito" aria-live="assertive">
+      <p class="onomatopeya onomatopeya--exito" data-exito></p>
+    </section>
+  </div>
+</dialog>

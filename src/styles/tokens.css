@@ -1,0 +1,113 @@
+/*
+ * La página dominical: sistema de diseño.
+ * Papel periódico, tinta de pincel y tres planchas de proceso.
+ */
+:root {
+  color-scheme: light;
+
+  /* ── Papel y tintas ─────────────────────────────────────────── */
+  --papel: #e7e1cf;
+  --papel-claro: #f2eee2;
+  --papel-hondo: #d3c9ad;
+  --tinta: #141414;
+  --tinta-suave: #4a443a; /* 7:1 sobre el papel */
+  --cian: #1ba3dc;
+  --amarillo: #f5d223;
+  --rojo: #e4372c;
+  --rojo-tinta: #ad271d; /* rojo para texto pequeño: 5:1 sobre el papel */
+  --naranja: #ec8a2a; /* amarillo + trama roja */
+  --verde: #3d9a46; /* amarillo + trama cian */
+  --azul-noche: #16507f; /* cian + trama negra */
+  --boceto: #9dc3ee; /* lápiz azul que no reproduce la imprenta */
+  --lapiz: #4a7cc0; /* el mismo lápiz apretado: 3.2:1, para los numerales */
+
+  /* ── Tipografía ─────────────────────────────────────────────── */
+  --f-rotulo: "Knewave", "Segoe Print", cursive;
+  --f-versal: "Patrick Hand SC", "Patrick Hand", "Segoe Print", cursive;
+  --f-mano: "Patrick Hand", "Segoe Print", "Bradley Hand", cursive;
+
+  --t-1: 0.9375rem;
+  --t-2: 1.0625rem;
+  --t-3: 1.25rem;
+  --t-4: 1.5rem;
+  --t-5: 2rem;
+  --t-6: 2.75rem;
+  --t-7: 3.75rem;
+
+  /* ── Espaciado: un solo ritmo de 4 px ───────────────────────── */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+
+  --canal: var(--e-3); /* calle entre viñetas */
+  --canal-tira: 0.875rem; /* calle entre tiras */
+  --margen-plana: clamp(var(--e-3), 1.95vw, var(--e-6));
+
+  /* ── Tinta: grosores y forma ────────────────────────────────── */
+  --trazo-fino: 1.5px;
+  --trazo-medio: 2.5px;
+  --trazo-grueso: 4px;
+  --radio: 0;
+  --anillo: 4px; /* anillo de foco */
+
+  /* ── Tiempo ─────────────────────────────────────────────────── */
+  --d-rapida: 120ms;
+  --d-media: 220ms;
+  --d-lenta: 420ms;
+  --salida: cubic-bezier(0.16, 1, 0.3, 1); /* salida exponencial */
+
+  /* ── Planchas para fondos CSS (pantalla escalonada a 45°) ───── */
+  --plano-y: var(--amarillo);
+  --plano-r: var(--rojo);
+  --plano-c: var(--cian);
+  --trama-y:
+    radial-gradient(circle, var(--amarillo) 2.1px, transparent 2.7px) 0 0 / 8px 8px,
+    radial-gradient(circle, var(--amarillo) 2.1px, transparent 2.7px) 4px 4px / 8px 8px;
+  --trama-r:
+    radial-gradient(circle, var(--rojo) 1.7px, transparent 2.3px) 0 0 / 8px 8px,
+    radial-gradient(circle, var(--rojo) 1.7px, transparent 2.3px) 4px 4px / 8px 8px;
+  --trama-c:
+    radial-gradient(circle, var(--cian) 1.7px, transparent 2.3px) 0 0 / 8px 8px,
+    radial-gradient(circle, var(--cian) 1.7px, transparent 2.3px) 4px 4px / 8px 8px;
+  --trama-r-densa:
+    radial-gradient(circle, var(--rojo) 1.85px, transparent 2.45px) 0 0 / 8px 8px,
+    radial-gradient(circle, var(--rojo) 1.85px, transparent 2.45px) 4px 4px / 8px 8px;
+  --trama-c-densa:
+    radial-gradient(circle, var(--cian) 1.85px, transparent 2.45px) 0 0 / 8px 8px,
+    radial-gradient(circle, var(--cian) 1.85px, transparent 2.45px) 4px 4px / 8px 8px;
+  --trama-k:
+    radial-gradient(circle, var(--tinta) 1.35px, transparent 1.9px) 0 0 / 8px 8px,
+    radial-gradient(circle, var(--tinta) 1.35px, transparent 1.9px) 4px 4px / 8px 8px;
+  --trama-pantalla:
+    radial-gradient(circle, rgb(20 20 20 / 0.55) 1.1px, transparent 1.6px) 0 0 / 6px 6px,
+    radial-gradient(circle, rgb(20 20 20 / 0.55) 1.1px, transparent 1.6px) 3px 3px / 6px 6px;
+
+  /* ── Grano del papel (ruido SVG en mosaico, se rasteriza una vez) ── */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .22 2.4 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  --mancha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='720'%3E%3Cfilter id='m' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .007' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .3 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='720' height='720' filter='url(%23m)'/%3E%3C/svg%3E");
+
+  /* ── Lienzo de los retos (lo lee leerTema en retos/lienzo.ts) ──
+     Valores calibrados con la caja de tinta de los retos (retos/tinta.ts):
+     --lz-linea es el azul de lápiz y --lz-acierto el verde de sobreimpresión. */
+  --lz-fondo: #e7e1cf;
+  --lz-superficie: #e7e1cf;
+  --lz-superficie-alta: #f3eedd;
+  --lz-tinta: #141414;
+  --lz-tinta-suave: #4a4438;
+  --lz-tinta-superficie: #141414;
+  --lz-linea: #9dc3ee;
+  --lz-acento: #e4372c;
+  --lz-acierto: #1a861e;
+  --lz-error: #e4372c;
+  --lz-paleta-1: #1ba3dc;
+  --lz-paleta-2: #f5d223;
+  --lz-paleta-3: #e4372c;
+  --lz-fuente-titulo: "Knewave", "Arial Black", sans-serif;
+  --lz-fuente-texto: "Patrick Hand", "Trebuchet MS", sans-serif;
+  --lz-fuente-marca: "Patrick Hand SC", "Trebuchet MS", sans-serif;
+}

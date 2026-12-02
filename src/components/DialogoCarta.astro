@@ -1,0 +1,23 @@
+---
+/**
+ * La carta abierta, como una viñeta a toda plana. Se rellena en el navegador
+ * solo cuando la carta se ganó o ya se había leído; aquí no hay texto de cartas.
+ */
+---
+<dialog class="carta" id="carta" data-carta aria-labelledby="carta-titulo">
+  <span class="carta__marco" aria-hidden="true"></span>
+  <article class="carta__plana" data-carta-plana>
+    <div class="carta__arte" data-estado="leida" aria-hidden="true" data-carta-arte></div>
+    <div class="carta__texto">
+      <h2 class="carta__titulo" id="carta-titulo" tabindex="-1" data-carta-titulo></h2>
+      <p class="carta__saludo" data-carta-saludo></p>
+      <div class="carta__cuerpo" data-carta-cuerpo></div>
+      <p class="carta__despedida" data-carta-despedida></p>
+      <p class="carta__firma" data-carta-firma></p>
+      <p class="carta__posdata" data-carta-posdata hidden></p>
+      <div class="carta__acciones">
+        <button type="button" class="boton boton--cartela" data-carta-volver>Volver a la plana</button>
+      </div>
+    </div>
+  </article>
+</dialog>

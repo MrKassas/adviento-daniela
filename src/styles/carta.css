@@ -1,0 +1,156 @@
+/* La carta: una viñeta a toda plana, hecha para leerse despacio. */
+
+.carta {
+  width: min(62rem, calc(100vw - 2 * var(--margen-plana)));
+  height: calc(100dvh - 2 * var(--e-5));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  overflow: visible;
+}
+
+.carta::backdrop {
+  background: var(--trama-pantalla), rgb(231 225 207 / 0.82);
+}
+
+.carta__marco {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: var(--trazo-grueso) solid var(--tinta);
+  filter: url(#pulso-4);
+  pointer-events: none;
+}
+
+.carta__plana {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--papel);
+  background-image: var(--grano);
+}
+
+/* Arte: la misma viñeta del día, impresa en grande. */
+.carta__arte {
+  position: relative;
+  height: clamp(11rem, 32dvh, 18rem);
+  container: vineta / size;
+  border-bottom: var(--trazo-grueso) solid var(--tinta);
+  overflow: hidden;
+}
+
+.carta__arte .vineta__numeral--plana {
+  left: 4cqh;
+}
+
+/* Texto: medida de 60–70 caracteres, interlineado generoso. */
+.carta__texto {
+  max-width: 41rem;
+  margin-inline: auto;
+  padding: var(--e-7) var(--e-6) var(--e-8);
+}
+
+.carta__titulo {
+  font-family: var(--f-rotulo);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-shadow: 0.05em 0.045em 0 var(--rojo);
+}
+
+/* El título recibe el foco solo para que el lector de pantalla empiece por él;
+   no es un control, así que no lleva anillo. */
+.carta__titulo:focus,
+.carta__titulo:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.carta__saludo {
+  margin-top: var(--e-6);
+  font-size: var(--t-4);
+}
+
+.carta__cuerpo {
+  margin-top: var(--e-4);
+}
+
+.carta__cuerpo p,
+.carta__saludo,
+.carta__despedida {
+  font-size: clamp(1.3rem, 1.2rem + 0.35vw, 1.5rem);
+  line-height: 1.62;
+}
+
+.carta__cuerpo p {
+  max-width: 36em;
+  white-space: pre-line;
+}
+
+.carta__cuerpo p + p {
+  margin-top: 0.9em;
+}
+
+.carta__despedida {
+  margin-top: var(--e-6);
+}
+
+.carta__firma {
+  margin-top: var(--e-2);
+  font-family: var(--f-rotulo);
+  font-size: var(--t-5);
+  line-height: 1.15;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.carta__posdata {
+  position: relative;
+  margin-top: var(--e-7);
+  padding: var(--e-3) var(--e-4);
+  background: var(--amarillo);
+  font-size: var(--t-3);
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.carta__posdata::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--trazo-medio) solid var(--tinta);
+  filter: url(#pulso-3);
+  pointer-events: none;
+}
+
+.carta__acciones {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--e-7);
+}
+
+@media (max-width: 699px) {
+  .carta {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+  }
+  .carta__marco {
+    inset: var(--e-2);
+  }
+  .carta__plana {
+    height: calc(100% - 2 * var(--e-2));
+    margin: var(--e-2);
+  }
+  .carta__arte {
+    height: clamp(10rem, 28dvh, 13rem);
+  }
+  .carta__texto {
+    padding: var(--e-6) var(--e-5) var(--e-7);
+  }
+}

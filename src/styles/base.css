@@ -1,0 +1,134 @@
+/* Base: el papel, la tinta y las superficies del navegador. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--papel);
+  accent-color: var(--cian);
+  caret-color: var(--rojo);
+  scrollbar-color: var(--tinta) var(--papel-hondo);
+  scroll-padding-block: var(--e-6);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--tinta);
+  background-color: var(--papel);
+  background-image: var(--grano), var(--mancha);
+  font-family: var(--f-mano);
+  font-size: var(--t-3);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+svg {
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+/* Selección: plancha amarilla bajo la tinta. */
+::selection {
+  background-color: var(--amarillo);
+  color: var(--tinta);
+}
+
+/* Barras de desplazamiento en tinta sobre papel. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--papel-hondo);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--tinta);
+  border: 3px solid var(--papel-hondo);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--azul-noche);
+}
+
+/* Foco: tinta gruesa con un margen de papel, legible sobre papel y sobre color. */
+:focus-visible {
+  outline: var(--anillo) solid var(--tinta);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--papel);
+}
+
+.solo-lector {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Las marcas de lápiz se estiran con la viñeta, pero el trazo conserva su grosor. */
+.tramas symbol[id^="lapiz"] path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+/* Con un modal abierto, la plana no se desplaza por detrás. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Capa anti-trampas: mientras hay un reto en curso no se selecciona nada. */
+html.reto-activo,
+html.reto-activo * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  body {
+    display: none;
+  }
+}

@@ -1,0 +1,36 @@
+# Dependencias y salida de compilación
+node_modules/
+dist/
+.astro/
+
+# Variables de entorno (se mantiene la plantilla)
+.env
+.env.*
+!.env.example
+
+# Registros de npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Impeccable: material de trabajo local
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/reference/
+.impeccable/build/
+.impeccable/shots/
+.impeccable/config.local.json
+# Claude Code: ajustes locales
+.claude/
+.impeccable/hook.cache.json

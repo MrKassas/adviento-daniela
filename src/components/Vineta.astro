@@ -1,0 +1,89 @@
+---
+/**
+ * Una viñeta de la plana. Se compila en boceto (lápiz azul) y el orquestador
+ * del navegador le cambia `data-estado` a entintada, hoy o leida.
+ *
+ * Capas, de abajo arriba: planchas del fondo, rayos (hoy), garabato
+ * (reserva en papel + color desplazado + tinta), marcas de lápiz, estallido,
+ * numeral y bocadillo. El marco de tinta y el de lápiz van fuera de la
+ * lámina para que el pulso del pincel pueda salirse un poco.
+ */
+import { FONDO, variablesGarabato, type IdPlancha, type Paleta } from '../scripts/tintas';
+import type { Tramos } from './composicion';
+
+interface Props {
+  dia: number;
+  /** Contenido del <svg viewBox="0 0 120 120"> del garabato, o null si aún no existe. */
+  svg: string | null;
+  paleta: Paleta;
+  tramos: Tramos;
+}
+
+const { dia, svg, paleta, tramos } = Astro.props;
+
+const ORDEN: readonly IdPlancha[] = ['y', 'r', 'c', 'k'];
+const planchas = ORDEN.flatMap((p) => {
+  const fondo = FONDO[paleta.fondo][p];
+  return fondo ? [{ p, fondo }] : [];
+});
+
+// La reserva es el hueco en papel que deja el fondo bajo el color del dibujo:
+// va registrada con el fondo y el color cae 2 px desplazado encima.
+const marcaColor = '<g class="g-color"';
+const conReserva = svg !== null && svg.includes(marcaColor);
+const idColor = `gc-${dia}`;
+const contenido = svg === null ? null : conReserva ? svg.replace(marcaColor, `<g class="g-color" id="${idColor}"`) : svg;
+
+// Ancho de avance de cada numeral en Knewave (em, con su interletrado), medido
+// en el navegador: el garabato reserva esa esquina para no quedar debajo.
+const ANCHO_NUMERAL = [
+  0.38, 0.525, 0.577, 0.568, 0.583, 0.562, 0.528, 0.638, 0.583, 0.96, 0.76, 0.905,
+  0.957, 0.948, 0.963, 0.942, 0.908, 1.018, 0.963, 1.105, 0.905, 1.05, 1.102, 1.093,
+];
+
+const lapiz = ((dia * 5) % 6) + 1;
+const pulso = (dia % 4) + 1;
+const estilo = `${variablesGarabato(paleta)}--pulso:url(#pulso-${pulso});--num:${ANCHO_NUMERAL[dia - 1] ?? 1};`;
+---
+<li class="celda" style={`--sp-d:${tramos.d};--sp-t:${tramos.t};--sp-m:${tramos.m};`}>
+  <button
+    type="button"
+    class="vineta"
+    data-dia={dia}
+    data-estado="boceto"
+    aria-label={`Día ${dia}, en boceto`}
+    style={estilo}
+  >
+    <span class="vineta__lamina" aria-hidden="true">
+      <span class="vineta__vistazo"></span>
+      {planchas.map(({ p, fondo }) => (
+        <span class={`plancha plancha--${p}`} data-plancha={p} style={`--fondo:${fondo};`} />
+      ))}
+      <svg class="vineta__rayos" viewBox="-460 -460 920 920" focusable="false"><use href="#rayos" /></svg>
+      {contenido !== null && (
+        <svg class="garabato" viewBox="0 0 120 120" focusable="false">
+          {conReserva && <use class="g-reserva" href={`#${idColor}`} />}
+          <Fragment set:html={contenido} />
+        </svg>
+      )}
+      <svg class="vineta__lapiz" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+        <use href={`#lapiz-${lapiz}`} />
+      </svg>
+      <span class="vineta__estallido">
+        <svg viewBox="16 3 152 150" focusable="false"><use href="#estallido" /></svg>
+        <span class="vineta__numeral vineta__numeral--hoy">{dia}</span>
+      </span>
+      <span class="vineta__numeral vineta__numeral--plana">{dia}</span>
+      <span class="vineta__bocadillo">
+        <svg viewBox="160 10 220 140" focusable="false">
+          <use href="#bocadillo" />
+          <text x="276" y="86" text-anchor="middle">¡HOY!</text>
+        </svg>
+      </span>
+    </span>
+    <span class="vineta__marco" aria-hidden="true"></span>
+    <svg class="vineta__boceto" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <use href="#lapiz-marco" />
+    </svg>
+  </button>
+</li>

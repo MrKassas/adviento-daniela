@@ -1,0 +1,7 @@
+---
+/** Las 24 cartas, selladas, como datos JSON. Ninguna aparece en claro en el HTML. */
+import { cartasSelladas } from './cartas-selladas';
+
+const datos = JSON.stringify(cartasSelladas());
+---
+<script is:inline type="application/json" id="cartas-selladas" set:html={datos}></script>

@@ -1,0 +1,371 @@
+/*
+ * La viñeta y sus cuatro estados de imprenta:
+ *   boceto     → aún no llega: solo lápiz azul, sin tinta
+ *   entintada  → ya llegó y no se ha abierto: tinta negra, sin color
+ *   hoy        → entintada, con estallido negro y bocadillo «¡HOY!»
+ *   leida      → a todo color, con trama y fuera de registro
+ * Todas las medidas internas van en unidades de contenedor: la misma
+ * viñeta se compone sola en una tira de escritorio o en el móvil.
+ */
+
+.vineta {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  color: var(--tinta);
+  text-align: start;
+  cursor: pointer;
+  container: vineta / size;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform var(--d-rapida) var(--salida);
+}
+
+.vineta:focus-visible {
+  z-index: 3;
+}
+
+.vineta:active {
+  transform: translateY(2px);
+}
+
+.vineta[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* ── Lámina: todo lo que se imprime dentro del marco ─────────── */
+.vineta__lamina {
+  /* Geometría del estallido de hoy (viñeta estrecha: bocadillo arriba). */
+  --b: min(66cqh, 90cqw);
+  --bx: 50cqw;
+  --by: calc(100cqh - 3cqh - var(--b) / 2);
+
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.vineta__lamina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: none;
+  background-image: var(--grano);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.vineta__vistazo {
+  position: absolute;
+  inset: 0;
+  background: var(--trama-y);
+  opacity: 0;
+  transition: opacity var(--d-media) var(--salida);
+}
+
+/* Planchas del fondo: cada una cae un poco fuera de registro. */
+.plancha {
+  position: absolute;
+  inset: -6px;
+  display: none;
+  background: var(--fondo);
+  mix-blend-mode: multiply;
+  transition: transform var(--d-media) var(--salida);
+}
+.plancha--y {
+  transform: translate(-1px, 1.5px);
+}
+.plancha--r {
+  transform: translate(1.5px, 0.5px);
+}
+.plancha--c {
+  transform: translate(0.5px, -1px);
+}
+.plancha--k {
+  transform: translate(1px, 1px);
+}
+
+/* Rayos de acción alrededor del estallido de hoy. */
+.vineta__rayos {
+  position: absolute;
+  display: none;
+  width: calc(var(--b) * 6.05);
+  height: calc(var(--b) * 6.05);
+  left: calc(var(--bx) - var(--b) * 3.025);
+  top: calc(var(--by) - var(--b) * 3.025);
+}
+
+/* Garabato: reserva en papel, color desplazado y tinta. */
+/*
+ * El garabato deja libre la esquina del numeral. --num es el ancho del numeral
+ * en em; su borde derecho (con el halo de papel) cae en --num-derecha. Si a la
+ * derecha del numeral no cabe el dibujo entero, se encoge (nunca por debajo de
+ * 56cqh, que ya cabe bajo el numeral) y se apoya abajo a la derecha. En las
+ * viñetas anchas conserva su tamaño y su sitio al 60 %.
+ */
+.garabato {
+  --num-derecha: calc(9cqh + var(--num, 1) * 43cqh);
+  --hueco: calc(100cqw - var(--num-derecha) - 4cqh + 6cqh);
+  --lado: min(92cqw, clamp(56cqh, var(--hueco), 86cqh));
+  --g-papel: var(--papel);
+  --g-mezcla: multiply;
+  position: absolute;
+  display: none;
+  width: var(--lado);
+  height: var(--lado);
+  top: calc(100cqh - var(--lado) - 5cqh);
+  left: min(
+    max(var(--num-derecha) - 6cqh, 60cqw - var(--lado) / 2),
+    100cqw - var(--lado) - 4cqh
+  );
+  overflow: visible;
+  color: var(--tinta);
+}
+
+.garabato .g-color {
+  transform: translate(2px, 1.5px);
+  opacity: 0;
+  mix-blend-mode: var(--g-mezcla);
+  transition: transform var(--d-media) var(--salida);
+}
+
+/* La reserva es un clon del color, en papel y registrado con el fondo. */
+.garabato .g-reserva {
+  --g1: var(--g-papel);
+  --g2: var(--g-papel);
+  --g3: var(--g-papel);
+  --g-mezcla: normal;
+  display: none;
+  transform: translate(-2px, -1.5px);
+  transition: transform var(--d-media) var(--salida);
+}
+
+/* Marcas sueltas de lápiz (boceto). */
+.vineta__lapiz {
+  position: absolute;
+  display: none;
+  left: 6%;
+  top: 8%;
+  width: 90%;
+  height: 86%;
+  fill: none;
+  stroke: var(--boceto);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Numeral de la viñeta. */
+.vineta__numeral {
+  position: absolute;
+  font-family: var(--f-rotulo);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+}
+
+.vineta__numeral--plana {
+  left: 6cqh;
+  top: 3cqh;
+  font-size: 43cqh;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+  -webkit-text-stroke: 0.13em var(--papel);
+  paint-order: stroke fill;
+}
+
+/* Estallido y bocadillo de hoy. */
+.vineta__estallido {
+  position: absolute;
+  display: none;
+  width: var(--b);
+  height: var(--b);
+  left: calc(var(--bx) - var(--b) / 2);
+  top: calc(var(--by) - var(--b) / 2);
+  transition: transform var(--d-media) var(--salida);
+}
+
+.vineta__estallido svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vineta__numeral--hoy {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 4%;
+  font-size: calc(var(--b) * 0.6);
+  letter-spacing: -0.03em;
+  color: var(--papel);
+}
+
+.vineta__bocadillo {
+  position: absolute;
+  display: none;
+  width: min(92cqw, 96cqh);
+  top: 2cqh;
+  left: calc(50cqw - min(92cqw, 96cqh) / 2);
+  transition: transform var(--d-media) var(--salida);
+}
+
+.vineta__bocadillo svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 220 / 140;
+  overflow: visible;
+}
+
+.vineta__bocadillo text {
+  font-family: var(--f-rotulo);
+  font-size: 54px;
+  fill: var(--tinta);
+}
+
+/* Viñeta media: estallido abajo a la izquierda, bocadillo a su derecha. */
+@container vineta (min-aspect-ratio: 5 / 4) {
+  .vineta__lamina {
+    --b: min(86cqh, 58cqw);
+    --bx: calc(2cqh + var(--b) / 2);
+    --by: calc(100cqh - 2cqh - var(--b) / 2);
+  }
+  .vineta__bocadillo {
+    width: calc(100cqw - var(--b) * 0.8 - 3cqw);
+    left: calc(var(--b) * 0.8);
+    top: 2cqh;
+  }
+}
+
+/* Viñeta ancha: estallido a toda altura y bocadillo al lado, como en el boceto. */
+@container vineta (min-aspect-ratio: 19 / 10) {
+  .vineta__lamina {
+    --b: 92cqh;
+    --bx: calc(3cqh + var(--b) / 2);
+    --by: 50cqh;
+  }
+  .vineta__bocadillo {
+    width: min(118cqh, 100cqw - var(--b) - 8cqh);
+    left: calc(var(--b) + 4cqh);
+    top: 7cqh;
+  }
+}
+
+/* ── Marcos ──────────────────────────────────────────────────── */
+.vineta__marco {
+  position: absolute;
+  inset: 0;
+  border: var(--trazo-grueso) solid var(--tinta);
+  filter: var(--pulso);
+  pointer-events: none;
+}
+
+.vineta__boceto {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--boceto);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke var(--d-media) linear;
+}
+
+#lapiz-marco .repaso {
+  stroke-width: 1.2px;
+  opacity: 0.75;
+}
+
+/* ── Estado: boceto ──────────────────────────────────────────── */
+[data-estado="boceto"] .vineta__marco {
+  display: none;
+}
+[data-estado="boceto"] .vineta__boceto,
+[data-estado="boceto"] .vineta__lapiz {
+  display: block;
+}
+[data-estado="boceto"] .vineta__numeral--plana {
+  color: color-mix(in srgb, var(--boceto) 38%, transparent);
+  -webkit-text-stroke: 0.035em var(--lapiz);
+  paint-order: normal;
+}
+
+/* ── Estado: entintada ───────────────────────────────────────── */
+[data-estado="entintada"] .garabato {
+  display: block;
+}
+
+/* ── Estado: hoy ─────────────────────────────────────────────── */
+[data-estado="hoy"] .vineta__rayos,
+[data-estado="hoy"] .vineta__estallido,
+[data-estado="hoy"] .vineta__bocadillo {
+  display: block;
+}
+[data-estado="hoy"] .vineta__numeral--plana {
+  display: none;
+}
+
+/* ── Estado: leída ───────────────────────────────────────────── */
+[data-estado="leida"] .plancha,
+[data-estado="leida"] .garabato,
+[data-estado="leida"] .vineta__lamina::after {
+  display: block;
+}
+[data-estado="leida"] .garabato .g-color {
+  opacity: 1;
+}
+[data-estado="leida"] .garabato .g-reserva {
+  display: inline;
+}
+
+/* ── Respuesta al puntero ────────────────────────────────────── */
+@media (hover: hover) {
+  .vineta[data-estado="entintada"]:hover .vineta__vistazo,
+  .vineta[data-estado="hoy"]:hover .vineta__vistazo {
+    opacity: 0.85;
+  }
+  .vineta[data-estado="hoy"]:hover .vineta__estallido {
+    transform: rotate(-5deg) scale(1.04);
+  }
+  .vineta[data-estado="hoy"]:hover .vineta__bocadillo {
+    transform: translateY(-2px);
+  }
+  /* Al pasar por encima, las planchas caen en registro. */
+  .vineta[data-estado="leida"]:hover .plancha,
+  .vineta[data-estado="leida"]:hover .garabato .g-color,
+  .vineta[data-estado="leida"]:hover .garabato .g-reserva {
+    transform: none;
+  }
+  .vineta[data-estado="boceto"]:hover .vineta__boceto {
+    stroke: var(--lapiz);
+  }
+}
+
+/* La viñeta que la cartela está explicando se repasa a lápiz oscuro. */
+.vineta[data-estado="boceto"][data-senalada] .vineta__boceto {
+  stroke: var(--lapiz);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vineta,
+  .vineta__vistazo,
+  .plancha,
+  .garabato .g-color,
+  .garabato .g-reserva,
+  .vineta__estallido,
+  .vineta__bocadillo {
+    transition-duration: 1ms;
+  }
+}

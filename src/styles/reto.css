@@ -1,0 +1,540 @@
+/* El reto: una viñeta grande en un diálogo modal. */
+
+.reto {
+  --reservado: 20rem; /* alto que ocupan el rótulo, el cronómetro y los botones */
+  width: min(46rem, calc(100vw - 2 * var(--margen-plana)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--e-5));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  overflow: visible;
+}
+
+.reto::backdrop {
+  background: var(--trama-pantalla), rgb(231 225 207 / 0.74);
+}
+
+.reto__vineta {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "rotulo"
+    "cuerpo";
+  grid-template-rows: auto 1fr;
+  gap: var(--e-4);
+  max-height: calc(100dvh - 2 * var(--e-5));
+  padding: var(--e-5);
+  background-color: var(--papel);
+  background-image: var(--grano);
+  overflow: auto;
+}
+
+.reto[open] .reto__vineta {
+  animation: reto-estampa var(--d-media) var(--salida);
+}
+
+@keyframes reto-estampa {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+.reto__marco {
+  position: absolute;
+  inset: 0;
+  border: var(--trazo-grueso) solid var(--tinta);
+  filter: url(#pulso-1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Rótulo: numeral del día y tipo de reto ─────────────────── */
+.reto__rotulo {
+  grid-area: rotulo;
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  min-width: 0;
+}
+
+.reto__dia {
+  flex: none;
+  font-family: var(--f-rotulo);
+  font-size: var(--t-7);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+  -webkit-text-stroke: 0.1em var(--papel);
+  paint-order: stroke fill;
+}
+
+.reto__titulo {
+  min-width: 0;
+  font-family: var(--f-rotulo);
+  font-size: var(--t-5);
+  line-height: 1.05;
+  text-shadow: 0.06em 0.05em 0 var(--rojo);
+}
+
+.reto__etiqueta {
+  position: relative;
+  flex: none;
+  margin-inline-start: auto;
+  padding: var(--e-1) var(--e-3);
+  background: var(--amarillo);
+  font-family: var(--f-versal);
+  font-size: var(--t-2);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  transform: rotate(-2deg);
+}
+
+.reto__etiqueta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--trazo-medio) solid var(--tinta);
+  filter: url(#pulso-3);
+}
+
+.reto[data-fase="curso"] .reto__etiqueta,
+.reto[data-fase="aviso"] .reto__etiqueta,
+.reto[data-fase="exito"] .reto__etiqueta {
+  display: none;
+}
+
+/* ── Fases: todas comparten la celda «cuerpo» ───────────────── */
+.reto [data-solo] {
+  grid-area: cuerpo;
+  display: none;
+  min-width: 0;
+}
+
+.reto[data-fase="antesala"] [data-solo="antesala"],
+.reto[data-fase="curso"] [data-solo="curso"],
+.reto[data-fase="aviso"] [data-solo="aviso"],
+.reto[data-fase="exito"] [data-solo="exito"],
+.reto[data-fase="exito"] [data-solo="curso"],
+.reto[data-fase="aviso"][data-motivo="trampa"] [data-solo="curso"] {
+  display: flex;
+}
+
+/* ── Antesala ───────────────────────────────────────────────── */
+.reto__antesala {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e-6);
+  padding-block: var(--e-2) var(--e-4);
+}
+
+.globo {
+  position: relative;
+  align-self: stretch;
+  /* Un óvalo pide más aire en los lados que un rectángulo. */
+  padding: var(--e-6) var(--e-8);
+  background: var(--papel-claro);
+  border: 3px solid var(--tinta);
+  border-radius: 46% 54% 50% 50% / 56% 50% 50% 44%;
+  text-align: center;
+  font-size: var(--t-4);
+  line-height: 1.3;
+}
+
+.globo__linea + .globo__linea {
+  margin-top: var(--e-2);
+}
+
+.globo__linea--regla {
+  font-family: var(--f-versal);
+  font-size: var(--t-3);
+  letter-spacing: 0.02em;
+}
+
+.globo__tiempo {
+  font-family: var(--f-rotulo);
+  font-size: 1.35em;
+  color: var(--rojo-tinta);
+}
+
+/* El rabillo nace donde el óvalo aún va casi plano, y su relleno tapa el contorno. */
+.globo__rabillo {
+  position: absolute;
+  left: 30%;
+  bottom: -27px;
+  width: 40px;
+  height: 34px;
+  overflow: visible;
+}
+
+.globo__rabillo path {
+  fill: var(--papel-claro);
+  stroke: var(--tinta);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.reto__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-5) var(--e-7);
+}
+
+/* ── En curso ───────────────────────────────────────────────── */
+.reto__juego {
+  position: relative;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.reto__protegido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.crono {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.crono__cifra {
+  /* El ancho se mide en la propia cifra rotulada: dos dígitos sin bailar. */
+  min-width: 2.3ch;
+  font-family: var(--f-rotulo);
+  font-size: var(--t-5);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: end;
+  transition: color var(--d-rapida) linear;
+}
+
+.crono__barra {
+  position: relative;
+  height: 0.875rem;
+  overflow: hidden;
+  background: var(--papel-claro);
+  border: var(--trazo-medio) solid var(--tinta);
+}
+
+.crono__tinta {
+  position: absolute;
+  inset: 0;
+  background: var(--tinta);
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+/* Antes de arrancar (p. ej. mientras se mira la secuencia) el reloj está en boceto. */
+.crono[data-estado="reposo"] .crono__barra {
+  border-color: var(--lapiz);
+}
+.crono[data-estado="reposo"] .crono__tinta {
+  background: var(--boceto);
+}
+
+.crono[data-urgente="si"] .crono__cifra {
+  color: var(--rojo);
+}
+.crono[data-urgente="si"] .crono__tinta {
+  background: var(--rojo);
+}
+
+.reto__marco-lienzo {
+  display: grid;
+  place-items: center;
+}
+
+/*
+ * El lienzo no lleva borde ni relleno: su caja de contenido tiene que ser
+ * exactamente su caja exterior, que es la que mide el reto para dibujar y
+ * para situar el puntero. El marco de tinta es una sombra sólida (sin
+ * desenfoque) que no ocupa sitio.
+ */
+.reto__lienzo {
+  --marco: var(--trazo-grueso);
+  display: block;
+  width: min(100% - 2 * var(--marco), 40rem, calc((100dvh - var(--reservado)) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  border: 0;
+  padding: 0;
+  box-shadow: 0 0 0 var(--marco) var(--tinta);
+  outline: none;
+}
+
+.reto__lienzo:focus-visible {
+  box-shadow:
+    0 0 0 var(--marco) var(--tinta),
+    0 0 0 calc(var(--marco) + 5px) var(--amarillo);
+  outline: 3px solid var(--tinta);
+  outline-offset: calc(var(--marco) + 5px);
+}
+
+.reto__instruccion {
+  min-height: 1.4em;
+  text-align: center;
+  font-size: var(--t-3);
+  line-height: 1.4;
+}
+
+.reto__pie-juego {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reto[data-fase="aviso"] .reto__pie-juego,
+.reto[data-fase="exito"] .reto__pie-juego {
+  visibility: hidden;
+}
+
+/* ── Aviso y éxito ──────────────────────────────────────────── */
+.reto__aviso,
+.reto__exito {
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  justify-self: center;
+  gap: var(--e-3);
+  text-align: center;
+}
+
+.reto__aviso {
+  width: min(100%, 30rem);
+  padding: var(--e-5) var(--e-5) var(--e-6);
+}
+
+/*
+ * Intento anulado: la guardia ya puso blur(20px) al juego en el instante de la
+ * infracción, y el juego sigue pintado (velado) debajo. El aviso lo tapa con
+ * papel opaco del mismo tamaño, y el desenfoque no desborda la viñeta.
+ */
+.reto[data-fase="aviso"][data-motivo="trampa"] .reto__juego {
+  overflow: hidden;
+}
+.reto[data-fase="aviso"][data-motivo="trampa"] .reto__aviso {
+  align-self: stretch;
+  justify-self: stretch;
+  justify-content: center;
+  width: auto;
+  background-color: var(--papel);
+  background-image: var(--grano);
+}
+
+.onomatopeya {
+  font-family: var(--f-rotulo);
+  font-size: clamp(3rem, 2rem + 6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--rojo);
+  -webkit-text-stroke: 0.035em var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.05em 0 var(--tinta);
+  transform: rotate(-5deg);
+}
+
+.reto[data-motivo="tiempo"] .onomatopeya,
+.reto[data-motivo="abandono"] .onomatopeya {
+  color: var(--cian);
+}
+
+.reto__aviso-titulo {
+  margin-top: var(--e-2);
+  font-family: var(--f-rotulo);
+  font-size: var(--t-5);
+  line-height: 1.1;
+}
+
+.reto__aviso-motivo {
+  max-width: 26rem;
+  font-size: var(--t-3);
+  line-height: 1.4;
+}
+
+.reto__aviso .reto__acciones {
+  margin-top: var(--e-5);
+}
+
+.reto[data-fase="aviso"] .onomatopeya,
+.reto[data-fase="exito"] .onomatopeya {
+  animation: sello var(--d-lenta) var(--salida) both;
+}
+
+@keyframes sello {
+  from {
+    opacity: 0;
+    transform: rotate(-5deg) scale(1.35);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(-5deg) scale(1);
+  }
+}
+
+.onomatopeya--exito {
+  color: var(--amarillo);
+  font-size: clamp(3rem, 2rem + 7vw, 5.5rem);
+  text-shadow: 0.05em 0.05em 0 var(--cian);
+}
+
+.reto[data-fase="exito"] .reto__juego {
+  opacity: 0.35;
+}
+
+/* ── Móvil: una sola columna compacta y centrada (rótulo, cronómetro, lienzo
+   vertical, instrucción, Abandonar); el aire sobrante queda fuera de la viñeta ── */
+@media (max-width: 699px) {
+  .reto {
+    --reservado: 16rem; /* todo lo que no es lienzo, márgenes incluidos */
+    width: calc(100vw - 2 * var(--e-2));
+    max-height: calc(100dvh - 2 * var(--e-2));
+  }
+  .reto__vineta {
+    max-height: calc(100dvh - 2 * var(--e-2));
+    padding: var(--e-4);
+    gap: var(--e-4);
+  }
+  .reto[data-fase="curso"] .reto__vineta,
+  .reto[data-fase="exito"] .reto__vineta,
+  .reto[data-fase="aviso"][data-motivo="trampa"] .reto__vineta {
+    gap: var(--e-3);
+  }
+  .reto__dia {
+    font-size: var(--t-6);
+  }
+  .reto__titulo {
+    font-size: var(--t-4);
+  }
+  .reto__lienzo {
+    width: min(100% - 2 * var(--marco), calc((100dvh - var(--reservado)) * 3 / 4));
+    aspect-ratio: 3 / 4;
+  }
+  /* En pantalla estrecha el bocadillo es un rectángulo de esquinas muy
+     redondeadas: un óvalo estrecho no deja sitio a una regla larga. */
+  .globo {
+    padding: var(--e-5) var(--e-4);
+    border-radius: 30px 36px 32px 38px / 28px 32px 30px 34px;
+    font-size: var(--t-3);
+  }
+  .globo__rabillo {
+    left: 18%;
+    bottom: -30px;
+  }
+}
+
+/* ── Móvil apaisado (o cualquier pantalla baja): lienzo horizontal a la
+   derecha y, a su izquierda, rótulo, cronómetro, instrucción y Abandonar ── */
+@media (orientation: landscape) and (max-height: 520px) {
+  .reto {
+    --pad: var(--e-3);
+    --lienzo-alto: calc(100dvh - 2 * var(--e-2) - 2 * var(--pad));
+    --lienzo-ancho: min(
+      calc(var(--lienzo-alto) * 4 / 3),
+      calc(100vw - 2 * var(--e-2) - 2 * var(--pad) - var(--e-4) - 13rem)
+    );
+    width: calc(100vw - 2 * var(--e-2));
+    max-width: 62rem;
+    max-height: calc(100dvh - 2 * var(--e-2));
+  }
+  .reto__vineta {
+    max-height: calc(100dvh - 2 * var(--e-2));
+    padding: var(--pad) var(--e-4);
+    gap: var(--e-3);
+  }
+  .reto__dia {
+    font-size: var(--t-5);
+  }
+  .reto__titulo {
+    font-size: var(--t-4);
+  }
+  .reto__antesala {
+    gap: var(--e-4);
+    padding-block: 0 var(--e-2);
+  }
+  .globo {
+    padding: var(--e-4) var(--e-7);
+    font-size: var(--t-3);
+  }
+  .boton--estallido {
+    min-height: 4rem;
+    padding-block: var(--e-3);
+  }
+
+  .reto[data-fase="curso"] .reto__vineta,
+  .reto[data-fase="exito"] .reto__vineta,
+  .reto[data-fase="aviso"][data-motivo="trampa"] .reto__vineta {
+    padding-inline: var(--pad);
+    grid-template-areas: "cuerpo";
+    grid-template-rows: auto;
+  }
+  .reto[data-fase="curso"] .reto__rotulo,
+  .reto[data-fase="exito"] .reto__rotulo,
+  .reto[data-fase="aviso"][data-motivo="trampa"] .reto__rotulo {
+    position: absolute;
+    z-index: 1;
+    top: var(--pad);
+    left: var(--pad);
+    width: calc(100% - 2 * var(--pad) - var(--lienzo-ancho) - var(--e-4));
+    gap: var(--e-3);
+  }
+  .reto__protegido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    /* La primera fila deja sitio al rótulo, que va encima en posición absoluta. */
+    grid-template-rows: 2.25rem auto auto 1fr;
+    grid-template-areas:
+      ". lienzo"
+      "crono lienzo"
+      "instruccion lienzo"
+      ". lienzo";
+    column-gap: var(--e-4);
+    row-gap: var(--e-3);
+  }
+  .crono {
+    grid-area: crono;
+  }
+  .reto__marco-lienzo {
+    grid-area: lienzo;
+  }
+  .reto__instruccion {
+    grid-area: instruccion;
+    text-align: start;
+  }
+  .reto__lienzo {
+    width: var(--lienzo-ancho);
+    aspect-ratio: 4 / 3;
+  }
+  .reto__pie-juego {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+  .reto[data-fase="aviso"][data-motivo="trampa"] .reto__aviso {
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reto[open] .reto__vineta {
+    animation: reto-funde var(--d-media) linear;
+  }
+  .reto[data-fase="aviso"] .onomatopeya,
+  .reto[data-fase="exito"] .onomatopeya {
+    animation: reto-funde var(--d-media) linear both;
+  }
+  @keyframes reto-funde {
+    from {
+      opacity: 0;
+    }
+  }
+}

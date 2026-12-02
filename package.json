@@ -1,0 +1,20 @@
+{
+  "name": "adviento-daniela",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calendario de Adviento para Daniela — 24 cartas, 24 retos.",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

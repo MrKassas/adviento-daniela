@@ -1,0 +1,21 @@
+---
+/** Las 24 viñetas en orden de lectura, compuestas en tiras de anchos variados. */
+import Vineta from './Vineta.astro';
+import { tramosDe } from './composicion';
+import { garabatoDe } from './garabatos';
+import { paletaDe } from '../scripts/tintas';
+
+const dias = Array.from({ length: 24 }, (_, i) => i + 1);
+---
+<section class="tiras-zona" aria-labelledby="tiras-titulo">
+  <h2 id="tiras-titulo" class="solo-lector">Las 24 viñetas de diciembre</h2>
+  <ol class="tiras" data-tiras>
+    {dias.map((dia) => (
+      <Vineta dia={dia} svg={garabatoDe(dia)?.svg ?? null} paleta={paletaDe(dia)} tramos={tramosDe(dia)} />
+    ))}
+  </ol>
+  <div class="cartela" data-cartela role="status" aria-live="polite" hidden>
+    <p class="cartela__linea" data-cartela-principal></p>
+    <p class="cartela__linea cartela__linea--plazo" data-cartela-plazo></p>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import Plana from '../layouts/Plana.astro';
+import Tramas from '../components/Tramas.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Tiras from '../components/Tiras.astro';
+import Pie from '../components/Pie.astro';
+import DialogoReto from '../components/DialogoReto.astro';
+import DialogoCarta from '../components/DialogoCarta.astro';
+import CartasSelladas from '../components/CartasSelladas.astro';
+---
+<Plana
+  titulo="Calendario de Adviento para Daniela"
+  descripcion="Veinticuatro cartas para Daniela, una por cada día de diciembre hasta Nochebuena. Cada una se gana con un reto."
+>
+  <Tramas />
+  <div class="plana">
+    <Cabecera />
+    <main class="plana__cuerpo">
+      <Tiras />
+    </main>
+    <Pie />
+  </div>
+  <DialogoReto />
+  <DialogoCarta />
+  <CartasSelladas />
+  <script>
+    import { iniciarPlana } from '../scripts/plana';
+    iniciarPlana();
+  </script>
+</Plana>

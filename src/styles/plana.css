@@ -1,0 +1,247 @@
+/* La plana: cabecera, línea de fecha, tiras, cartela de boceto y pie. */
+
+.plana {
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: var(--e-4) var(--margen-plana) var(--e-6);
+}
+
+/* ── Cabecera ──────────────────────────────────────────────── */
+.cabecera__titulo {
+  line-height: 0;
+}
+
+.mancheta {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mancheta text {
+  font-family: var(--f-rotulo);
+}
+
+.mancheta__cian {
+  transform: translate(9px, 8px);
+  mix-blend-mode: multiply;
+}
+.mancheta__roja {
+  transform: translate(5px, 4px);
+  mix-blend-mode: multiply;
+}
+.mancheta--estrecha .mancheta__cian {
+  transform: translate(4px, 3.5px);
+}
+.mancheta--estrecha .mancheta__roja {
+  transform: translate(2.2px, 2px);
+}
+
+.mancheta--estrecha {
+  display: none;
+}
+
+@media (max-width: 559px) {
+  .mancheta--ancha {
+    display: none;
+  }
+  .mancheta--estrecha {
+    display: block;
+  }
+}
+
+/* ── Línea de fecha entre filetes (grueso + fino) ───────────── */
+.fechario {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-2) var(--e-4);
+  margin-top: var(--e-3);
+  padding: calc(var(--e-1) + 4px) 0;
+  border-block: 3px solid var(--tinta);
+  font-family: var(--f-versal);
+  font-size: var(--t-2);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+
+.fechario::before,
+.fechario::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 1.25px;
+  background: var(--tinta);
+}
+.fechario::before {
+  top: 3px;
+}
+.fechario::after {
+  bottom: 3px;
+}
+
+.fechario__numero {
+  justify-self: start;
+}
+
+.fechario__cuenta {
+  justify-self: end;
+  text-align: end;
+}
+
+.fechario__centro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-1) var(--e-3);
+  text-align: center;
+}
+
+.fechario__fecha {
+  font-size: var(--t-4);
+  letter-spacing: 0.01em;
+}
+
+.fechario[data-reloj="ninguna"] .fechario__fecha {
+  color: var(--rojo-tinta);
+  font-size: var(--t-3);
+}
+
+.fechario__cifra {
+  display: inline-block;
+}
+
+@media (max-width: 899px) {
+  .fechario {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "centro centro"
+      "numero cuenta";
+  }
+  .fechario__centro {
+    grid-area: centro;
+  }
+  .fechario__numero {
+    grid-area: numero;
+  }
+  .fechario__cuenta {
+    grid-area: cuenta;
+  }
+  .fechario__fecha {
+    font-size: var(--t-3);
+  }
+}
+
+/* ── Tiras: una lista de 24 sobre una rejilla de 60 columnas ─── */
+.plana__cuerpo {
+  margin-top: var(--e-3);
+}
+
+.tiras-zona {
+  position: relative;
+}
+
+.tiras {
+  --alto-tira: 9.25rem;
+  list-style: none;
+  margin: 0 calc(var(--canal) / -2);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(60, minmax(0, 1fr));
+  row-gap: var(--canal-tira);
+}
+
+.celda {
+  --sp: var(--sp-m);
+  grid-column: span var(--sp);
+  min-width: 0;
+  height: var(--alto-tira);
+  padding-inline: calc(var(--canal) / 2);
+}
+
+@media (max-width: 599px) {
+  :root {
+    --canal: 0.625rem;
+    --canal-tira: 0.75rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .tiras {
+    --alto-tira: clamp(9rem, 17vw, 11rem);
+  }
+  .celda {
+    --sp: var(--sp-t);
+  }
+}
+
+@media (min-width: 1100px) {
+  .tiras {
+    --alto-tira: clamp(8.5rem, 11.25vw, 11.75rem);
+  }
+  .celda {
+    --sp: var(--sp-d);
+  }
+}
+
+/* ── Cartela de narración junto a una viñeta en boceto ─────── */
+.cartela {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(21rem, calc(100vw - 2 * var(--margen-plana)));
+  padding: var(--e-3) var(--e-4);
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-size: var(--t-3);
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.cartela::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--trazo-medio) solid var(--tinta);
+  filter: url(#pulso-3);
+}
+
+.cartela__linea {
+  position: relative;
+}
+
+.cartela__linea--plazo {
+  margin-top: var(--e-1);
+  font-family: var(--f-versal);
+  font-size: var(--t-2);
+  letter-spacing: 0.02em;
+}
+
+.cartela__linea--plazo:empty {
+  display: none;
+}
+
+/* ── Pie de plana ──────────────────────────────────────────── */
+.pie {
+  position: relative;
+  margin-top: var(--e-7);
+  padding: calc(var(--e-2) + 3px) 0 var(--e-2);
+  border-top: 3px solid var(--tinta);
+  text-align: center;
+  font-family: var(--f-versal);
+  font-size: var(--t-2);
+  letter-spacing: 0.04em;
+  color: var(--tinta-suave);
+}
+
+.pie::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 3px;
+  height: 1.25px;
+  background: var(--tinta);
+}
