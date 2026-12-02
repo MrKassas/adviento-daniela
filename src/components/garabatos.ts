@@ -1,8 +1,9 @@
 /**
  * Acceso a los garabatos de cada día (src/data/garabatos.ts).
- * Contrato: `GARABATOS: readonly { dia: number; nombre: string; svg: string }[]`,
- * donde `svg` es el contenido de un <svg viewBox="0 0 120 120"> con
- * <g class="g-color"> y <g class="g-tinta">.
+ * Contrato: `GARABATOS: readonly { dia; nombre; svg; escena? }[]`, donde `svg`
+ * es el contenido de un <svg viewBox="0 0 120 120"> (dibujo suelto) y
+ * `escena`, en los días que la tienen, el de un <svg viewBox="0 0 300 120">
+ * (escena panorámica). Ambos traen <g class="g-color"> y <g class="g-tinta">.
  */
 import { GARABATOS, type Garabato } from '../data/garabatos';
 

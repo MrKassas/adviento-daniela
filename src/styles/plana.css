@@ -54,6 +54,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "numero centro cuenta";
   align-items: center;
   gap: var(--e-2) var(--e-4);
   margin-top: var(--e-3);
@@ -81,15 +82,18 @@
 }
 
 .fechario__numero {
+  grid-area: numero;
   justify-self: start;
 }
 
 .fechario__cuenta {
+  grid-area: cuenta;
   justify-self: end;
   text-align: end;
 }
 
 .fechario__centro {
+  grid-area: centro;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -112,6 +116,84 @@
   display: inline-block;
 }
 
+/*
+ * Bocadillo «¡HOY!»: atajo a la viñeta de hoy cuando queda más abajo. El mismo
+ * bocadillo de la viñeta, con su salto de periódico al lado («pasa a la…»).
+ * Por defecto solo el óvalo cuenta para la línea y el rabillo cuelga.
+ */
+.fechario__hoy {
+  --globo: 6.5rem;
+  --linea: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  color: var(--tinta);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fechario__globo {
+  flex: none;
+  width: var(--globo);
+  height: auto;
+  aspect-ratio: 220 / 140;
+  overflow: visible;
+  /* El centro del óvalo cae a 0.264 del ancho; debajo quedan 0.373. */
+  margin-block: calc(var(--linea) / 2 - var(--globo) * 0.264) calc(var(--linea) / 2 - var(--globo) * 0.373);
+  transition: transform var(--d-rapida) var(--salida);
+}
+
+.fechario__globo text {
+  font-family: var(--f-rotulo);
+  font-size: 56px;
+  fill: var(--tinta);
+}
+
+.fechario__pista {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .fechario__hoy:hover .fechario__globo {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+  .fechario__hoy:hover .fechario__pista {
+    text-decoration-thickness: 3px;
+  }
+}
+
+.fechario__hoy:active .fechario__globo {
+  transform: translateY(1px);
+}
+
+.fechario__hoy:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.fechario__hoy:focus-visible .fechario__globo {
+  transform: rotate(-3deg) scale(1.05);
+  filter: drop-shadow(4px 4px 0 var(--tinta)) drop-shadow(-2px -2px 0 var(--cian));
+}
+.fechario__hoy:focus-visible .fechario__pista {
+  text-decoration-thickness: 3px;
+}
+
+@media (forced-colors: active) {
+  .fechario__hoy:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fechario__globo {
+    transition-duration: 1ms;
+  }
+}
+
 @media (max-width: 899px) {
   .fechario {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -119,17 +201,25 @@
       "centro centro"
       "numero cuenta";
   }
-  .fechario__centro {
-    grid-area: centro;
-  }
-  .fechario__numero {
-    grid-area: numero;
-  }
-  .fechario__cuenta {
-    grid-area: cuenta;
-  }
   .fechario__fecha {
     font-size: var(--t-3);
+  }
+  /* En el móvil va en su propia línea, más grande; el rabillo apenas asoma. */
+  .fechario__hoy {
+    --globo: 7.5rem;
+  }
+  .fechario__globo {
+    margin-block: calc(var(--globo) * -0.03) calc(var(--globo) * -0.08);
+  }
+}
+
+/* Entre 900 y 1200 px no caben en una línea fecha, bocadillo, número y cuenta. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .fechario:has(.fechario__hoy:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "centro centro"
+      "numero cuenta";
   }
 }
 

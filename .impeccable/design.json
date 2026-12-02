@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T05:07:39.622Z",
+  "title": "Design System: Calendario de Adviento para Daniela",
+  "extensions": {
+    "colorMeta": {
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel periódico",
+        "canonical": "#e7e1cf",
+        "tonalRamp": [
+          "#41403b",
+          "#79766d",
+          "#b0ab9e",
+          "#e7e1cf",
+          "#ece7d7",
+          "#f1ede0",
+          "#f4f1e6",
+          "#f8f5ec"
+        ]
+      },
+      "papel-claro": {
+        "role": "neutral",
+        "displayName": "Papel claro",
+        "canonical": "#f2eee2",
+        "tonalRamp": [
+          "#444340",
+          "#7e7c76",
+          "#b8b5ac",
+          "#f2eee2",
+          "#f4f1e6",
+          "#f6f3e9",
+          "#f8f5ec",
+          "#f9f7ee"
+        ]
+      },
+      "papel-hondo": {
+        "role": "neutral",
+        "displayName": "Papel hondo",
+        "canonical": "#d3c9ad",
+        "tonalRamp": [
+          "#3c3a33",
+          "#6f6a5c",
+          "#a19984",
+          "#d3c9ad",
+          "#ddd5be",
+          "#e7e1cf",
+          "#eeeadc",
+          "#f5f2e8"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta de pincel",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#0f0f0f",
+          "#121212",
+          "#141414",
+          "#4e4d4b",
+          "#878682",
+          "#b5b4ae",
+          "#deddd6"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta gastada",
+        "canonical": "#4a443a",
+        "tonalRamp": [
+          "#1a1916",
+          "#2a2722",
+          "#3a362e",
+          "#4a443a",
+          "#767168",
+          "#a29e95",
+          "#c5c2b9",
+          "#e5e2da"
+        ]
+      },
+      "cian": {
+        "role": "secondary",
+        "displayName": "Cian de plancha",
+        "canonical": "#1ba3dc",
+        "tonalRamp": [
+          "#0e303f",
+          "#135773",
+          "#177da8",
+          "#1ba3dc",
+          "#53b8e1",
+          "#8bcee6",
+          "#b7dfea",
+          "#dfeeee"
+        ]
+      },
+      "amarillo": {
+        "role": "secondary",
+        "displayName": "Amarillo de plancha",
+        "canonical": "#f5d223",
+        "tonalRamp": [
+          "#453c10",
+          "#806e17",
+          "#baa01d",
+          "#f5d223",
+          "#f6dc56",
+          "#f8e58a",
+          "#f9edb3",
+          "#f9f3d7"
+        ]
+      },
+      "rojo": {
+        "role": "primary",
+        "displayName": "Rojo de plancha",
+        "canonical": "#e4372c",
+        "tonalRamp": [
+          "#411513",
+          "#77211b",
+          "#ae2c24",
+          "#e4372c",
+          "#ea675d",
+          "#ef988e",
+          "#f3beb5",
+          "#f7e1d8"
+        ]
+      },
+      "rojo-tinta": {
+        "role": "primary",
+        "displayName": "Rojo para letra",
+        "canonical": "#ad271d",
+        "tonalRamp": [
+          "#33110f",
+          "#5c1914",
+          "#842018",
+          "#ad271d",
+          "#c05b52",
+          "#d49087",
+          "#e3b9b1",
+          "#f1dfd7"
+        ]
+      },
+      "naranja": {
+        "role": "tertiary",
+        "displayName": "Naranja de sobreimpresión",
+        "canonical": "#ec8a2a",
+        "tonalRamp": [
+          "#432a12",
+          "#7b4a1a",
+          "#b46a22",
+          "#ec8a2a",
+          "#f0a65c",
+          "#f3c18d",
+          "#f6d7b5",
+          "#f8ebd8"
+        ]
+      },
+      "verde": {
+        "role": "tertiary",
+        "displayName": "Verde de sobreimpresión",
+        "canonical": "#3d9a46",
+        "tonalRamp": [
+          "#172e19",
+          "#245228",
+          "#307637",
+          "#3d9a46",
+          "#6cb271",
+          "#9cc99b",
+          "#c1dcbd",
+          "#e3eddc"
+        ]
+      },
+      "azul-noche": {
+        "role": "tertiary",
+        "displayName": "Azul noche",
+        "canonical": "#16507f",
+        "tonalRamp": [
+          "#0d1c27",
+          "#102d45",
+          "#133f62",
+          "#16507f",
+          "#4f7a9b",
+          "#88a4b8",
+          "#b6c6ce",
+          "#dfe4e2"
+        ]
+      },
+      "boceto": {
+        "role": "neutral",
+        "displayName": "Lápiz azul no reproducible",
+        "canonical": "#9dc3ee",
+        "tonalRamp": [
+          "#2f3843",
+          "#54677c",
+          "#7895b5",
+          "#9dc3ee",
+          "#b4d0ef",
+          "#ccdeef",
+          "#dee8ef",
+          "#eff2f0"
+        ]
+      },
+      "lapiz": {
+        "role": "neutral",
+        "displayName": "Lápiz apretado",
+        "canonical": "#4a7cc0",
+        "tonalRamp": [
+          "#1a2738",
+          "#2a4365",
+          "#3a6093",
+          "#4a7cc0",
+          "#769bcc",
+          "#a2bad8",
+          "#c5d3e2",
+          "#e5e9ea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Rótulo de pincel",
+        "purpose": "Mancheta, numerales de viñeta y onomatopeyas."
+      },
+      "headline": {
+        "displayName": "Título de carta",
+        "purpose": "Título de la carta del día, con sombra roja fuera de registro."
+      },
+      "title": {
+        "displayName": "Rótulo",
+        "purpose": "Título del reto, botón estallido, avisos, firma."
+      },
+      "body": {
+        "displayName": "Letra de bocadillo",
+        "purpose": "Texto corriente, cartelas, instrucciones."
+      },
+      "body-carta": {
+        "displayName": "Letra de carta",
+        "purpose": "Cuerpo de la carta, medida de 36em."
+      },
+      "label": {
+        "displayName": "Versalitas",
+        "purpose": "Línea de fecha, botones cartela, etiqueta del reto, pie."
+      }
+    },
+    "shadows": [
+      {
+        "name": "registro-rotulo",
+        "value": "text-shadow: 0.05em 0.045em 0 var(--rojo)",
+        "purpose": "Sombra fuera de registro de los rótulos Knewave."
+      },
+      {
+        "name": "registro-onomatopeya",
+        "value": "text-shadow: 0.05em 0.05em 0 var(--tinta)",
+        "purpose": "Negra desplazada bajo las onomatopeyas en color."
+      },
+      {
+        "name": "foco-salta",
+        "value": "filter: drop-shadow(5px 5px 0 var(--tinta)) drop-shadow(-3px -3px 0 var(--cian))",
+        "purpose": "Foco del botón estallido y del bocadillo atajo."
+      },
+      {
+        "name": "marco-lienzo",
+        "value": "box-shadow: 0 0 0 4px var(--tinta)",
+        "purpose": "Marco de tinta del lienzo del reto, sin ocupar caja."
+      },
+      {
+        "name": "anillo-foco",
+        "value": "outline: 4px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--papel)",
+        "purpose": "Foco general."
+      }
+    ],
+    "motion": [
+      {
+        "name": "salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Salida exponencial: deslizar y asentar, sin rebote."
+      },
+      {
+        "name": "d-rapida",
+        "value": "120ms",
+        "purpose": "Pulsación y hover."
+      },
+      {
+        "name": "d-media",
+        "value": "220ms",
+        "purpose": "Planchas en hover, entrada del reto."
+      },
+      {
+        "name": "d-lenta",
+        "value": "420ms",
+        "purpose": "Sello de la onomatopeya."
+      },
+      {
+        "name": "pasada-plancha",
+        "value": "520ms por plancha, 280ms entre pasadas",
+        "purpose": "Impresión plancha por plancha (amarilla, roja, cian) al abrir el día; fundido de 200ms con movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mancheta-estrecha",
+        "value": "max-width: 559px"
+      },
+      {
+        "name": "movil",
+        "value": "max-width: 599px"
+      },
+      {
+        "name": "tableta",
+        "value": "min-width: 600px"
+      },
+      {
+        "name": "carta-movil",
+        "value": "max-width: 699px"
+      },
+      {
+        "name": "fechario-dos-filas",
+        "value": "max-width: 899px"
+      },
+      {
+        "name": "escritorio",
+        "value": "min-width: 1100px"
+      },
+      {
+        "name": "fechario-amplio",
+        "value": "min-width: 1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón estallido",
+      "kind": "button",
+      "refersTo": "boton-estallido",
+      "description": "La acción principal de cada pantalla: rótulo de pincel sobre un estallido amarillo.",
+      "html": "<button class=\"ds-estallido\"><svg class=\"ds-estallido__fondo\" viewBox=\"0 0 200 80\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M8 40 L26 30 L14 12 L44 20 L56 4 L74 18 L98 2 L112 18 L138 6 L146 22 L178 12 L170 32 L196 40 L172 50 L184 70 L150 60 L138 78 L116 62 L94 78 L80 62 L52 74 L48 58 L16 66 L28 48 Z\"/></svg><span class=\"ds-estallido__texto\">¡Empezar!</span></button>",
+      "css": ".ds-estallido{position:relative;isolation:isolate;display:inline-grid;place-items:center;min-width:11.5rem;min-height:4.75rem;padding:1rem 3rem;border:0;background:none;color:var(--tinta,#141414);font-family:var(--f-rotulo,'Knewave',cursive);font-size:2rem;line-height:1;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-estallido__fondo{position:absolute;inset:-0.375rem -0.75rem;width:calc(100% + 1.5rem);height:calc(100% + 0.75rem);z-index:-1;overflow:visible;transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.ds-estallido__fondo path{fill:var(--amarillo,#f5d223);stroke:var(--tinta,#141414);stroke-width:3px;vector-effect:non-scaling-stroke;transition:fill 120ms linear}.ds-estallido:hover .ds-estallido__fondo{transform:rotate(-2deg) scale(1.03)}.ds-estallido:hover .ds-estallido__fondo path{fill:var(--naranja,#ec8a2a)}.ds-estallido:active{transform:translateY(2px)}.ds-estallido:focus-visible{outline:none}.ds-estallido:focus-visible .ds-estallido__fondo{transform:rotate(-2deg) scale(1.05);filter:drop-shadow(5px 5px 0 var(--tinta,#141414)) drop-shadow(-3px -3px 0 var(--cian,#1ba3dc))}.ds-estallido__texto{position:relative;white-space:nowrap}"
+    },
+    {
+      "name": "Botón cartela",
+      "kind": "button",
+      "refersTo": "boton-cartela",
+      "description": "Toda acción secundaria: caja de papel claro con borde de tinta y versalitas.",
+      "html": "<button class=\"ds-cartela-btn\">Volver a la plana</button>",
+      "css": ".ds-cartela-btn{position:relative;min-height:3rem;padding:0.5rem 1.5rem;border:0;border-radius:0;background:var(--papel-claro,#f2eee2);color:var(--tinta,#141414);font-family:var(--f-versal,'Patrick Hand SC',cursive);font-size:1.25rem;line-height:1.1;letter-spacing:0.02em;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-cartela-btn::before{content:'';position:absolute;inset:0;border:2.5px solid var(--tinta,#141414);pointer-events:none}.ds-cartela-btn:hover{background:radial-gradient(circle,#f5d223 2.1px,transparent 2.7px) 0 0/8px 8px,radial-gradient(circle,#f5d223 2.1px,transparent 2.7px) 4px 4px/8px 8px,var(--papel-claro,#f2eee2)}.ds-cartela-btn:active{background:var(--amarillo,#f5d223);transform:translateY(2px)}.ds-cartela-btn:focus-visible{outline:4px solid var(--tinta,#141414);outline-offset:3px;box-shadow:0 0 0 3px var(--papel,#e7e1cf)}"
+    },
+    {
+      "name": "Cartela de narración",
+      "kind": "card",
+      "refersTo": "cartela",
+      "description": "La voz del narrador: caja amarilla con borde de tinta.",
+      "html": "<div class=\"ds-cartela\"><p>Esta viñeta todavía está a lápiz.</p><p class=\"ds-cartela__plazo\">Se entinta el 12 de diciembre</p></div>",
+      "css": ".ds-cartela{position:relative;max-width:21rem;padding:0.75rem 1rem;background:var(--amarillo,#f5d223);color:var(--tinta,#141414);font-family:var(--f-mano,'Patrick Hand',cursive);font-size:1.25rem;line-height:1.3}.ds-cartela::before{content:'';position:absolute;inset:0;border:2.5px solid var(--tinta,#141414)}.ds-cartela p{position:relative;margin:0}.ds-cartela .ds-cartela__plazo{margin-top:0.25rem;font-family:var(--f-versal,'Patrick Hand SC',cursive);font-size:1.0625rem;letter-spacing:0.02em}"
+    },
+    {
+      "name": "Bocadillo",
+      "kind": "custom",
+      "refersTo": "globo",
+      "description": "Óvalo de historieta para las reglas del reto.",
+      "html": "<div class=\"ds-globo\"><p>Encuentra las parejas antes de que se acabe la tinta.</p><p class=\"ds-globo__tiempo\">40 s</p></div>",
+      "css": ".ds-globo{position:relative;padding:2rem 12%;background:var(--papel-claro,#f2eee2);border:3px solid var(--tinta,#141414);border-radius:46% 54% 50% 50% / 56% 50% 50% 44%;text-align:center;font-family:var(--f-mano,'Patrick Hand',cursive);font-size:1.5rem;line-height:1.3;color:var(--tinta,#141414)}.ds-globo p{margin:0}.ds-globo .ds-globo__tiempo{font-family:var(--f-rotulo,'Knewave',cursive);font-size:1.35em;color:var(--rojo-tinta,#ad271d)}"
+    },
+    {
+      "name": "Viñeta en boceto",
+      "kind": "card",
+      "refersTo": "vineta",
+      "description": "Un día que aún no llega: marco y numeral a lápiz azul.",
+      "html": "<button class=\"ds-vb\"><span class=\"ds-vb__num\">14</span></button>",
+      "css": ".ds-vb{position:relative;width:14rem;height:9.5rem;border:2px solid var(--boceto,#9dc3ee);border-radius:0;background:none;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1),border-color 220ms linear}.ds-vb:hover{border-color:var(--lapiz,#4a7cc0)}.ds-vb:active{transform:translateY(2px)}.ds-vb:focus-visible{outline:4px solid var(--tinta,#141414);outline-offset:3px}.ds-vb__num{position:absolute;left:0.5rem;top:0.2rem;font-family:var(--f-rotulo,'Knewave',cursive);font-size:4rem;line-height:1;color:color-mix(in srgb,var(--boceto,#9dc3ee) 38%,transparent);-webkit-text-stroke:0.035em var(--lapiz,#4a7cc0)}"
+    },
+    {
+      "name": "Viñeta leída",
+      "kind": "card",
+      "refersTo": "vineta",
+      "description": "Un día abierto: plancha en trama fuera de registro y marco de tinta; al pasar, cae en registro.",
+      "html": "<button class=\"ds-vl\"><span class=\"ds-vl__plancha\"></span><span class=\"ds-vl__num\">3</span></button>",
+      "css": ".ds-vl{position:relative;width:14rem;height:9.5rem;border:4px solid var(--tinta,#141414);border-radius:0;background:var(--papel,#e7e1cf);overflow:hidden;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-vl__plancha{position:absolute;inset:-6px;background:radial-gradient(circle,#f5d223 2.1px,transparent 2.7px) 0 0/8px 8px,radial-gradient(circle,#f5d223 2.1px,transparent 2.7px) 4px 4px/8px 8px;mix-blend-mode:multiply;transform:translate(-1px,1.5px);transition:transform 220ms cubic-bezier(0.16,1,0.3,1)}.ds-vl:hover .ds-vl__plancha{transform:none}.ds-vl:active{transform:translateY(2px)}.ds-vl:focus-visible{outline:4px solid var(--tinta,#141414);outline-offset:3px}.ds-vl__num{position:absolute;left:0.5rem;top:0.2rem;font-family:var(--f-rotulo,'Knewave',cursive);font-size:4rem;line-height:1;color:var(--tinta,#141414);-webkit-text-stroke:0.13em var(--papel,#e7e1cf);paint-order:stroke fill}"
+    },
+    {
+      "name": "Línea de fecha",
+      "kind": "nav",
+      "refersTo": "label",
+      "description": "Fechario entre filetes dobles: edición, fecha verificada y cartas leídas.",
+      "html": "<div class=\"ds-fechario\"><span>Año I · Núm. 9</span><span class=\"ds-fechario__fecha\">Bogotá · miércoles 9 de diciembre de 2026</span><span class=\"ds-fechario__cuenta\">7 de 24 cartas leídas</span></div>",
+      "css": ".ds-fechario{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:0.5rem 0;border-block:3px solid var(--tinta,#141414);font-family:var(--f-versal,'Patrick Hand SC',cursive);font-size:1.0625rem;letter-spacing:0.03em;color:var(--tinta,#141414)}.ds-fechario::before,.ds-fechario::after{content:'';position:absolute;inset-inline:0;height:1.25px;background:var(--tinta,#141414)}.ds-fechario::before{top:3px}.ds-fechario::after{bottom:3px}.ds-fechario__cuenta{text-align:end}.ds-fechario__fecha{font-size:1.5rem;text-align:center}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La página dominical",
+    "overview": "Diciembre es un suplemento de historietas de domingo, de los años cincuenta y sesenta, impreso en papel periódico. La plana no se construye con cajitas iguales: es una página de tiras con viñetas de anchos distintos, una por día, y el estado de cada día es la fase de imprenta en la que está su viñeta. Lo que aún no llega está a lápiz azul; lo que ya llegó está entintado en negro; hoy grita «¡HOY!» con un estallido negro; lo leído sale a todo color, con trama Ben-Day y un poco fuera de registro.\n\nTodo lo que se ve es papel, tinta y planchas. El fondo es papel con grano y manchas de envejecido; los bordes son trazos de pincel que tiemblan (un filtro de desplazamiento sobre un borde recto, nunca una caja limpia); el color llega en planchas planas de cian, amarillo y rojo que se multiplican entre sí, y los tonos intermedios salen de la mezcla de trama sobre plano, como en la rotativa. No hay imágenes rasterizadas: todo es SVG, CSS o lienzo dibujado con la misma caja de tinta.\n\nEl movimiento es mecánica de imprenta: las planchas se deslizan y caen en registro, la tinta estampa, el papel no rebota. El momento de firma es la impresión plancha por plancha al abrir el día: se retira el estallido, entran amarilla, roja y cian una tras otra desde fuera de registro, y asientan.",
+    "keyCharacteristics": [
+      "Papel periódico con grano como único fondo; nada de blanco puro.",
+      "Cuatro estados de viñeta que son fases de imprenta: boceto, entintada, hoy, leída.",
+      "Color solo en planchas de proceso, planas o en trama de puntos a 45°, multiplicadas.",
+      "Fuera de registro como firma: capas de color desplazadas unos píxeles de la tinta.",
+      "Bordes de tinta temblorosos, esquinas rectas, ni un radio.",
+      "Rotulación de pincel (Knewave) para gritar; letra de bocadillo (Patrick Hand) para hablar."
+    ],
+    "rules": [
+      {
+        "name": "La Regla de las Tres Planchas",
+        "body": "El color de la página es cian, amarillo y rojo de proceso, y sus sobreimpresiones (`naranja`, `verde`, `azul-noche`). No entra ningún matiz que la rotativa no pudiera imprimir con esas planchas y la negra.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Lápiz que no se Imprime",
+        "body": "El azul `boceto` es materia de lo que todavía no existe. Nunca se usa para algo activo ni para algo ya impreso; cuando un boceto necesita leerse con más fuerza, se repasa en `lapiz`, no en tinta.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Rojo Apretado",
+        "body": "Texto rojo de cuerpo pequeño va en `rojo-tinta`; el `rojo` de plancha queda para planos, sombras de registro y rótulos grandes.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Pincel que Grita",
+        "body": "Knewave solo para lo que se gritaría en una historieta: mancheta, numerales, títulos, onomatopeyas, el botón principal. Nunca para párrafos ni etiquetas.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Sombra de Registro",
+        "body": "Un rótulo Knewave sobre papel lleva su sombra de color desplazada (`0.05em 0.045em 0 rojo` o rojo más cian en la mancheta), nunca una sombra difusa.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Fuera de Registro",
+        "body": "Toda \"sombra\" es una plancha mal registrada: sólida, sin desenfoque, en un color de proceso o en tinta. Una sombra difusa no existe en este mundo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do poner cada superficie sobre `papel` con `--grano`; el papel claro solo para lo que se levanta (botón cartela, bocadillo).",
+      "Do dibujar todo borde como tinta (`trazo-fino`, `trazo-medio` o `trazo-grueso`) temblada con un filtro `#pulso-N`, con esquinas rectas.",
+      "Do expresar el color como planchas de proceso en `mix-blend-mode: multiply`, planas o en trama de 8px a 45°, desplazadas unos píxeles de la tinta.",
+      "Do dar a cada rótulo Knewave su sombra de registro sólida en rojo (y cian en la mancheta).",
+      "Do mover las cosas como una prensa: deslizar y asentar con `cubic-bezier(0.16, 1, 0.3, 1)` en 120, 220 o 420ms; ofrecer fundido con movimiento reducido.",
+      "Do usar el estallido amarillo para la única acción principal de cada pantalla y la cartela para las demás."
+    ],
+    "donts": [
+      "Don't componer los días como una cuadrícula de 24 puertas iguales y numeradas; las viñetas varían de ancho y van en tiras.",
+      "Don't usar colores fuera de las tres planchas, sus sobreimpresiones, la tinta y el papel.",
+      "Don't usar sombras difusas, desenfoques, degradados suaves o esquinas redondeadas.",
+      "Don't usar el azul `boceto` para algo activo o ya impreso.",
+      "Don't hacer rebotar nada: sin overshoot ni muelles; el papel no rebota.",
+      "Don't usar imágenes rasterizadas para los dibujos; todo se dibuja en SVG o en lienzo con la caja de tinta."
+    ]
+  }
+}

@@ -134,8 +134,9 @@
 .globo {
   position: relative;
   align-self: stretch;
-  /* Un óvalo pide más aire en los lados que un rectángulo. */
-  padding: var(--e-6) var(--e-8);
+  /* Un óvalo pide más aire en los lados que un rectángulo: la primera línea
+     de una regla larga va donde el óvalo ya se estrecha. */
+  padding: var(--e-6) max(var(--e-8), 12%);
   background: var(--papel-claro);
   border: 3px solid var(--tinta);
   border-radius: 46% 54% 50% 50% / 56% 50% 50% 44%;
@@ -381,10 +382,12 @@
   }
 }
 
+/* Amarillo sobre papel no se sostiene solo: entintado como ¡ZAS!, con más contorno. */
 .onomatopeya--exito {
   color: var(--amarillo);
   font-size: clamp(3rem, 2rem + 7vw, 5.5rem);
-  text-shadow: 0.05em 0.05em 0 var(--cian);
+  -webkit-text-stroke: 0.06em var(--tinta);
+  text-shadow: 0.06em 0.06em 0 var(--tinta);
 }
 
 .reto[data-fase="exito"] .reto__juego {
@@ -461,8 +464,11 @@
     gap: var(--e-4);
     padding-block: 0 var(--e-2);
   }
+  /* Un óvalo tan bajo no deja sitio arriba a la regla: aquí también va de
+     esquinas muy redondeadas, como en la pantalla estrecha. */
   .globo {
-    padding: var(--e-4) var(--e-7);
+    padding: var(--e-3) var(--e-6);
+    border-radius: 30px 36px 32px 38px / 28px 32px 30px 34px;
     font-size: var(--t-3);
   }
   .boton--estallido {

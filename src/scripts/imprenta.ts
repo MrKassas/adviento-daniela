@@ -58,27 +58,32 @@ export async function imprimirVineta(boton: HTMLElement): Promise<void> {
   boton.dataset.estado = 'leida';
   boton.dataset.imprimiendo = 'si';
 
-  const svg = lamina.querySelector<SVGSVGElement>('svg.garabato');
-  const color = svg?.querySelector<SVGGElement>('.g-color') ?? null;
-  const reserva = svg?.querySelector<SVGUseElement>('.g-reserva') ?? null;
-  const tinta = svg?.querySelector<SVGGElement>('.g-tinta') ?? null;
+  // El dibujo que se ve en esta viñeta: el suelto o la escena, según su proporción.
+  const dibujos = Array.from(lamina.querySelectorAll<SVGSVGElement>('svg.garabato')).filter(
+    (svg) => svg.getClientRects().length > 0,
+  );
+  const colores = dibujos.flatMap((svg) => Array.from(svg.querySelectorAll<SVGGElement>(':scope > .g-color')));
+  const reservas = dibujos.flatMap((svg) => Array.from(svg.querySelectorAll<SVGUseElement>(':scope > .g-reserva')));
+  const tintas = dibujos.flatMap((svg) => Array.from(svg.querySelectorAll<SVGGElement>(':scope > .g-tinta')));
   const paleta = paletaDe(dia);
   const clones: SVGGElement[] = [];
   const animaciones: Animation[] = [];
 
-  // La tinta del dibujo estampa primero.
-  if (tinta && previo !== 'entintada') {
-    animaciones.push(
-      tinta.animate(
-        reducido
-          ? [{ opacity: 0 }, { opacity: 1 }]
-          : [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
-        { duration: reducido ? 160 : 220, easing: SALIDA, fill: 'backwards' },
-      ),
-    );
+  // La tinta del dibujo estampa primero (si no estaba ya entintada; a lápiz no cuenta).
+  if (previo !== 'entintada') {
+    for (const tinta of tintas) {
+      animaciones.push(
+        tinta.animate(
+          reducido
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
+          { duration: reducido ? 160 : 220, easing: SALIDA, fill: 'backwards' },
+        ),
+      );
+    }
   }
 
-  if (color) color.style.opacity = '0';
+  for (const color of colores) color.style.opacity = '0';
 
   PASADAS.forEach((pasada, i) => {
     const retraso = reducido ? 120 : 160 + i * ESPERA_ENTRE_PASADAS;
@@ -86,9 +91,9 @@ export async function imprimirVineta(boton: HTMLElement): Promise<void> {
       const piezas: Element[] = Array.from(lamina.querySelectorAll(`.plancha[data-plancha="${plancha}"]`));
 
       // El dibujo, separado por planchas: un clon del color con solo esta tinta.
-      if (color) {
-        const vars = variablesPlancha(paleta, plancha);
-        if (Object.values(vars).some((v) => v !== 'none')) {
+      const vars = variablesPlancha(paleta, plancha);
+      if (Object.values(vars).some((v) => v !== 'none')) {
+        for (const color of colores) {
           const clon = color.cloneNode(true) as SVGGElement;
           clon.removeAttribute('id');
           clon.classList.add('g-plancha');
@@ -124,7 +129,7 @@ export async function imprimirVineta(boton: HTMLElement): Promise<void> {
   });
 
   // La reserva en papel aparece con la primera pasada.
-  if (reserva) {
+  for (const reserva of reservas) {
     animaciones.push(
       reserva.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 1,
@@ -138,6 +143,6 @@ export async function imprimirVineta(boton: HTMLElement): Promise<void> {
 
   // 3. Las planchas sueltas se funden en el color compuesto, ya en registro.
   for (const clon of clones) clon.remove();
-  if (color) color.style.opacity = '';
+  for (const color of colores) color.style.opacity = '';
   delete boton.dataset.imprimiendo;
 }

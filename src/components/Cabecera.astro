@@ -49,6 +49,13 @@ const capas = [
     <div class="fechario__centro">
       <p class="fechario__fecha" data-fecha aria-live="polite">Comprobando la fecha de hoy…</p>
       <button type="button" class="boton boton--cartela boton--chico" data-reintentar hidden>Reintentar</button>
+      <a class="fechario__hoy" href="#tiras-titulo" data-atajo-hoy hidden>
+        <svg class="fechario__globo" viewBox="160 10 220 140" aria-hidden="true" focusable="false">
+          <use href="#bocadillo" />
+          <text x="278" y="88" text-anchor="middle">¡HOY!</text>
+        </svg>
+        <span class="fechario__pista">pasa a la viñeta <span data-atajo-dia></span></span>
+      </a>
     </div>
     <p class="fechario__cuenta" data-cuenta>0 de 24 cartas leídas</p>
   </div>

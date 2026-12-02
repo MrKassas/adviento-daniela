@@ -1,6 +1,6 @@
 /*
  * La viñeta y sus cuatro estados de imprenta:
- *   boceto     → aún no llega: solo lápiz azul, sin tinta
+ *   boceto     → aún no llega: el dibujo del día a lápiz azul, sin tinta
  *   entintada  → ya llegó y no se ha abierto: tinta negra, sin color
  *   hoy        → entintada, con estallido negro y bocadillo «¡HOY!»
  *   leida      → a todo color, con trama y fuera de registro
@@ -102,31 +102,75 @@
   top: calc(var(--by) - var(--b) * 3.025);
 }
 
+/* Las líneas cinéticas engordan con el estallido (unidades del dibujo). */
+.vineta__rayos use {
+  stroke: var(--tinta);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
 /* Garabato: reserva en papel, color desplazado y tinta. */
-/*
- * El garabato deja libre la esquina del numeral. --num es el ancho del numeral
- * en em; su borde derecho (con el halo de papel) cae en --num-derecha. Si a la
- * derecha del numeral no cabe el dibujo entero, se encoge (nunca por debajo de
- * 56cqh, que ya cabe bajo el numeral) y se apoya abajo a la derecha. En las
- * viñetas anchas conserva su tamaño y su sitio al 60 %.
- */
 .garabato {
-  --num-derecha: calc(9cqh + var(--num, 1) * 43cqh);
-  --hueco: calc(100cqw - var(--num-derecha) - 4cqh + 6cqh);
-  --lado: min(92cqw, clamp(56cqh, var(--hueco), 86cqh));
   --g-papel: var(--papel);
   --g-mezcla: multiply;
   position: absolute;
   display: none;
-  width: var(--lado);
-  height: var(--lado);
-  top: calc(100cqh - var(--lado) - 5cqh);
-  left: min(
-    max(var(--num-derecha) - 6cqh, 60cqw - var(--lado) / 2),
-    100cqw - var(--lado) - 4cqh
-  );
   overflow: visible;
   color: var(--tinta);
+}
+
+/*
+ * Dibujo suelto: la viñeta es su escenario, no un marco de icono. Va grande,
+ * apoyado en el suelo y a la derecha, y el marco lo corta un poco por abajo
+ * (y por la derecha en las viñetas estrechas). En las anchas se queda en el
+ * tercio derecho.
+ *
+ * El numeral, con su halo de papel, a lo sumo lo roza. Su tinta llega hasta
+ * --num-derecha (--num es su avance en em; Knewave se inclina ~6cqh más) y
+ * baja hasta 48cqh. El área útil del dibujo va de 10 a 110 en su viewBox.
+ *   · Al lado: el dibujo empieza como mucho un 8 % de su ancho útil antes
+ *     del numeral y se corta como mucho un 12 % por la derecha.
+ *   · Debajo (viñetas estrechas, donde al lado no cabe grande): se hunde
+ *     hasta un 22 % para que solo un 10 % de su alto útil suba junto al numeral.
+ * Gana el que deja el dibujo más grande; --hunde crece con lo que falte al
+ * lado (si falta poco, apenas se hunde y el numeral roza un poco más).
+ */
+.garabato--suelto {
+  --num-derecha: calc(12.5cqh + var(--num, 1) * 43cqh);
+  --lado: max(min(114cqh, 104cqw, (100cqw - var(--num-derecha)) / 0.73), min(104cqw, 84cqh));
+  --centro: min(64cqw, 100cqw - var(--lado) * 0.43);
+  --izq: min(
+    max(var(--centro) - var(--lado) / 2, var(--num-derecha) - var(--lado) * 0.15),
+    100cqw - var(--lado) * 0.88
+  );
+  --hunde: max(
+    var(--lado) * 0.07,
+    min(var(--lado) * 0.22, var(--lado) * 0.834 - 52cqh, (var(--num-derecha) - var(--izq) - var(--lado) * 0.15) * 3)
+  );
+  width: var(--lado);
+  height: var(--lado);
+  left: var(--izq);
+  bottom: calc(var(--hunde) * -1);
+}
+
+/* Escena panorámica: llena la viñeta y el marco la corta (slice). */
+.garabato--escena {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Qué dibujo se ve lo decide la proporción de la viñeta. */
+.vineta__lamina {
+  --ver-suelto: block;
+  --ver-escena: none;
+}
+
+@container vineta (min-aspect-ratio: 9 / 5) {
+  .vineta__lamina[data-escena] {
+    --ver-suelto: none;
+    --ver-escena: block;
+  }
 }
 
 .garabato .g-color {
@@ -147,19 +191,18 @@
   transition: transform var(--d-media) var(--salida);
 }
 
-/* Marcas sueltas de lápiz (boceto). */
+/* Líneas de construcción que el lápiz dejó bajo el dibujo (boceto). */
 .vineta__lapiz {
   position: absolute;
+  inset: 0;
   display: none;
-  left: 6%;
-  top: 8%;
-  width: 90%;
-  height: 86%;
+  width: 100%;
+  height: 100%;
   fill: none;
   stroke: var(--boceto);
-  stroke-width: 1.6px;
+  stroke-width: 1.2px;
   stroke-linecap: round;
-  stroke-linejoin: round;
+  opacity: 0.55;
 }
 
 /* Numeral de la viñeta. */
@@ -199,12 +242,13 @@
   overflow: visible;
 }
 
+/* Tan grande como en el boceto elegido, sin que dos cifras se salgan del estallido. */
 .vineta__numeral--hoy {
   inset: 0;
   display: grid;
   place-items: center;
   padding-top: 4%;
-  font-size: calc(var(--b) * 0.6);
+  font-size: calc(var(--b) * min(0.68, 0.62 / var(--num, 1)));
   letter-spacing: -0.03em;
   color: var(--papel);
 }
@@ -227,35 +271,40 @@
 
 .vineta__bocadillo text {
   font-family: var(--f-rotulo);
-  font-size: 54px;
+  font-size: 56px;
   fill: var(--tinta);
 }
 
-/* Viñeta media: estallido abajo a la izquierda, bocadillo a su derecha. */
+/*
+ * Viñeta media: estallido abajo a la izquierda y bocadillo grande arriba a la
+ * derecha, montado sobre las puntas del estallido; el rabillo cae junto al
+ * numeral sin taparlo.
+ */
 @container vineta (min-aspect-ratio: 5 / 4) {
   .vineta__lamina {
-    --b: min(86cqh, 58cqw);
+    --b: min(80cqh, 52cqw);
     --bx: calc(2cqh + var(--b) / 2);
     --by: calc(100cqh - 2cqh - var(--b) / 2);
   }
   .vineta__bocadillo {
-    width: calc(100cqw - var(--b) * 0.8 - 3cqw);
-    left: calc(var(--b) * 0.8);
+    width: calc(100cqw - var(--b) * 0.7 - 2cqw);
+    left: calc(var(--b) * 0.7);
     top: 2cqh;
   }
 }
 
-/* Viñeta ancha: estallido a toda altura y bocadillo al lado, como en el boceto. */
+/* Viñeta ancha: las medidas del boceto elegido (estallido 94 % del alto, «¡HOY!» a 56/162). */
 @container vineta (min-aspect-ratio: 19 / 10) {
   .vineta__lamina {
-    --b: 92cqh;
-    --bx: calc(3cqh + var(--b) / 2);
-    --by: 50cqh;
+    --b: 94cqh;
+    --bx: calc(10cqh + var(--b) / 2);
+    --by: calc(2cqh + var(--b) / 2);
   }
   .vineta__bocadillo {
-    width: min(118cqh, 100cqw - var(--b) - 8cqh);
-    left: calc(var(--b) + 4cqh);
-    top: 7cqh;
+    --izq: max(80cqh, min(99cqh, 100cqw - 137cqh));
+    width: min(136cqh, 100cqw - var(--izq) - 1cqh);
+    left: var(--izq);
+    top: 6cqh;
   }
 }
 
@@ -302,12 +351,27 @@
   paint-order: normal;
 }
 
-/* ── Estado: entintada ───────────────────────────────────────── */
-[data-estado="entintada"] .garabato {
-  display: block;
+/* El dibujo del día, todavía a lápiz azul: solo la plancha negra, sin color. */
+[data-estado="boceto"] .garabato {
+  color: var(--boceto);
+}
+[data-estado="boceto"] .garabato .g-masa {
+  fill-opacity: 0.28;
 }
 
-/* ── Estado: hoy ─────────────────────────────────────────────── */
+/* ── Qué dibujo sale (boceto, entintada y leída; hoy no lleva) ── */
+[data-estado="boceto"] .garabato--suelto,
+[data-estado="entintada"] .garabato--suelto,
+[data-estado="leida"] .garabato--suelto {
+  display: var(--ver-suelto);
+}
+[data-estado="boceto"] .garabato--escena,
+[data-estado="entintada"] .garabato--escena,
+[data-estado="leida"] .garabato--escena {
+  display: var(--ver-escena);
+}
+
+/* ── Estado: hoy (estallido y bocadillo, sin dibujo) ─────────── */
 [data-estado="hoy"] .vineta__rayos,
 [data-estado="hoy"] .vineta__estallido,
 [data-estado="hoy"] .vineta__bocadillo {
@@ -319,7 +383,6 @@
 
 /* ── Estado: leída ───────────────────────────────────────────── */
 [data-estado="leida"] .plancha,
-[data-estado="leida"] .garabato,
 [data-estado="leida"] .vineta__lamina::after {
   display: block;
 }

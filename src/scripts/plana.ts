@@ -49,6 +49,8 @@ async function arrancar(): Promise<void> {
   const fechaEl = $<HTMLElement>('[data-fecha]');
   const reintentar = $<HTMLButtonElement>('[data-reintentar]');
   const cuentaEl = $<HTMLElement>('[data-cuenta]');
+  const atajo = $<HTMLAnchorElement>('[data-atajo-hoy]');
+  const atajoDia = $<HTMLElement>('[data-atajo-dia]');
   const tiras = $<HTMLElement>('[data-tiras]');
   const botones = new Map<number, HTMLButtonElement>();
   tiras.querySelectorAll<HTMLButtonElement>('button.vineta').forEach((b) => botones.set(Number(b.dataset.dia), b));
@@ -125,9 +127,32 @@ async function arrancar(): Promise<void> {
     fechaEl.textContent = `Bogotá · ${fechaLarga(hoy)} · ${coletilla}`;
   }
 
+  function vinetaDeHoy(): HTMLButtonElement | undefined {
+    for (const boton of botones.values()) if (boton.dataset.estado === 'hoy' && !boton.dataset.imprimiendo) return boton;
+    return undefined;
+  }
+
+  /**
+   * Bocadillo «¡HOY!» de la línea de fecha: un enlace a la viñeta de hoy que
+   * solo existe mientras está sin abrir y no cabe entera en la primera pantalla.
+   */
+  function pintarAtajo(): void {
+    const boton = vinetaDeHoy();
+    let mostrar = false;
+    if (boton) {
+      const dia = boton.dataset.dia ?? '';
+      atajo.href = `#${boton.id}`;
+      atajo.setAttribute('aria-label', `¡Hoy! Pasa a la viñeta ${dia}`);
+      atajoDia.textContent = dia;
+      mostrar = boton.getBoundingClientRect().bottom + window.scrollY > window.innerHeight;
+    }
+    if (atajo.hidden === mostrar) atajo.hidden = !mostrar;
+  }
+
   function pintarTodo(): void {
     pintarPlana();
     pintarCabecera();
+    pintarAtajo();
   }
 
   // ── Hora ─────────────────────────────────────────────────────
@@ -231,18 +256,21 @@ async function arrancar(): Promise<void> {
     setTimeout(() => lector.abrir(dia, boton), movimientoReducido() ? 0 : 220);
   }
 
-  /** En el móvil, si la viñeta de hoy queda bajo el pliegue, se acerca una sola vez. */
-  function acercarHoy(): void {
-    const boton = Array.from(botones.values()).find((b) => b.dataset.estado === 'hoy');
-    if (!boton) return;
-    if (boton.getBoundingClientRect().bottom <= window.innerHeight - 8) return;
-    setTimeout(() => {
-      if (window.scrollY > 40 || document.querySelector('dialog[open]')) return;
-      boton.scrollIntoView({ block: 'center', behavior: movimientoReducido() ? 'auto' : 'smooth' });
-    }, 900);
-  }
-
   // ── Escuchas ─────────────────────────────────────────────────
+  atajo.addEventListener('click', (e) => {
+    const boton = vinetaDeHoy();
+    if (!boton) return;
+    e.preventDefault();
+    boton.scrollIntoView({ block: 'center', behavior: movimientoReducido() ? 'auto' : 'smooth' });
+    boton.focus({ preventScroll: true });
+  });
+
+  let medida = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(medida);
+    medida = requestAnimationFrame(pintarAtajo);
+  });
+
   tiras.addEventListener('click', (e) => {
     const boton = (e.target as Element).closest<HTMLButtonElement>('button.vineta');
     if (boton) void pulsar(boton);
@@ -297,7 +325,5 @@ async function arrancar(): Promise<void> {
       boton.scrollIntoView({ block: 'center' });
       explicarBoceto(boton, dev.cartela);
     }
-  } else {
-    acercarHoy();
   }
 }
